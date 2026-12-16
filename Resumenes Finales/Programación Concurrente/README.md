@@ -8,14 +8,14 @@ Te recomiendo que le des una chance, es llevadero y no te hace falta ver nada m�
 
 En mi mesa (2do llamado Diciembre 2026) tomaron:
 
-1) Qué es un programa concurrente, un programa paralelo y programa distribuído.
+1) Defina programa concurrente, un programa paralelo y programa distribuido.
 2) Definir la instrucción de hardware Test & Set.
 3) Explicar los algoritmos Spin Locks, Tie-Breaker, Ticket y Bakery. Dar ventajas y desventajas (no implementar).
 4) Definir Passing The Baton y Passing The Condition y para qué se usa cada uno. Determinar la relación entre ellos.
 5) Explicar los mecanismos de comunicación RPC y Rendezvous.
-	a) ¿Por qué los procesos de RPC requieren sincronizarse? ¿Cómo lo hacen?
-	b) ¿Qué conceptos de Rendezvous no están presentes en ADA?
-6) Explicar los paradigmas de comunicación Master/Workers, Token Passing, Servidores Replicados, Heartbeat y Probe/Echo. Indicar diferencias entre su implementación con PMA y PMS.
+	a) ¿Por qué es necesario proveer sincronización en los módulos de RPC? ¿Cómo se logra?
+	b) ¿Qué elementos de la forma general de Rendezvous no se encuentran en Ada?
+6) Explicar los paradigmas de comunicación Master/Worker, Token Passing, Servidores Replicados, Heartbeat y Probe/Echo. Indicar diferencias entre su implementación con PMA y PMS.
 7) Ejercicio de speedup de multiplicación de matrices.
 	a) Indicar cuántoas asignaciones, sumas y productos se realizan con P = 1 y P = 8.
 	b) ¿Cuál es el tiempo de ejecución secuencial?
@@ -26,14 +26,16 @@ En mi mesa (2do llamado Diciembre 2026) tomaron:
 
 Más o menos me acuerdo que era algo
 
-first y last no me acuerdo cómo se calculaban, pero la división pareja (es decir, la primera que se hace) daba 128 filas por proceso, por lo tanto last = 128 para P1, con ese dato ya alcanza para resolver el ejercicio.
+first y last no me acuerdo cómo se calculaban, pero la división pareja (es decir, la primera que se hace) daba 128 filas por proceso, por lo tanto **last = 128** para P1, con ese dato ya alcanza para resolver el ejercicio.
 
+```ts
 for int i = 1 to last
 	for int j = 1 to N
 		a[i, j] = 0;
 
 		for int k = 1 to N
 			a[i, j] = a[i, j] + a[i, j] * a[i, j];
+```
 
 Asignaciones = 1 unidad de tiempo
 Sumas = 2 unidades de tiempo
